@@ -251,7 +251,7 @@ function listBusinesses() {
             FROM businesses b
             LEFT JOIN ratings r ON r.business_id = b.id
             GROUP BY b.id
-            ORDER BY b.id DESC";
+            ORDER BY b.id ASC";
 
     $result     = $conn->query($sql);
     $businesses = [];

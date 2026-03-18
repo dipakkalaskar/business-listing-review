@@ -57,6 +57,7 @@ $(function () {
             if (typeof onSelect === 'function') onSelect(ratyScore);
         });
     }
+    
 
     function highlightStars($wrap, score) {
         $wrap.find('.sp-star').each(function () {
@@ -143,7 +144,7 @@ $(function () {
                 '<td class="d-none d-lg-table-cell text-muted">' + escapeHtml(b.email) + '</td>',
                 '<td class="rating-cell" data-id="' + b.id + '" data-name="' + escapeHtml(b.name) + '" title="Click to rate">',
                     '<span id="' + starId + '" class="raty-stars-wrap d-inline-block"></span>',
-                    countHtml,
+                    '(' + avgRating + ')',
                 '</td>',
                 '<td class="text-center">',
                     '<button class="action-btn btn-edit me-1" data-id="' + b.id + '" title="Edit">',
@@ -342,7 +343,7 @@ $(function () {
         b.rating_count   = 0;
 
         var $row = $(buildTableRow(b)).addClass('row-new');
-        $('#businessTableBody').prepend($row);
+        $('#businessTableBody').append($row);
         renderStarsReadonly(0, '#stars-' + b.id);
 
         // Update count
